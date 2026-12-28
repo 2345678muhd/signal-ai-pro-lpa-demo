@@ -6,7 +6,12 @@ name: LPA demo recorder
 on:
   schedule:
     - cron: "*/5 * * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      test_notify:
+        description: "Send a test ntfy notification (not a signal)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -36,6 +41,7 @@ jobs:
       - name: Scan instruments and build static page
         env:
           LPA_ALLOW_DELAYED: "1"
+          LPA_TEST_NOTIFY: ${{ inputs.test_notify }}
         run: python3 -m lpa.scan_static
 
       - name: Save demo database and page to the repository
