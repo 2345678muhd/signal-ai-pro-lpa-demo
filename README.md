@@ -103,6 +103,9 @@ One open signal per instrument at a time. A new bar is evaluated once.
 - Notifications are sent only when a scan runs. Delivery to a phone was not
   tested in this build. Set the `LPA_NTFY_TOPIC` environment variable to use a
   different topic, or to an empty value to disable notifications.
+- To test delivery without waiting for a signal: open GitHub → Actions →
+  **LPA demo recorder** → **Run workflow** → set `test_notify` to true. A TEST
+  push is sent (it is not a signal).
 
 ## Limits (honest)
 
